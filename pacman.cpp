@@ -4,8 +4,20 @@
 #pragma comment(lib,"graphics.lib")
 using namespace std;
 
-int x = 1080;
-int y = 1080;
+int x = 540;
+int y = 540;
+
+void error(int r) 
+{
+	if (x > (1080 + r))
+		x = -r;
+	if (x < (- r))
+		x = 1080 + r;
+	if (y > (1080 + r))
+		y = -r;
+	if (y < (-r))
+		y = 1080 + r;
+}
 
 void pomicanje(char str) 
 {
@@ -28,10 +40,11 @@ char animacija(int sangle, int eangle, char str)
 	{
 		for (int i = 0; i < 45; i++)
 		{
+			error(r);
 			cleardevice();
 			pomicanje(str);
 			setfillstyle(SOLID_FILL, YELLOW);
-			pieslice((x / 2), (y / 2), sangle, eangle, r);
+			pieslice((x), (y), sangle, eangle, r);
 			sangle--;
 			eangle++;
 			delay(1);
@@ -44,12 +57,13 @@ char animacija(int sangle, int eangle, char str)
 			break;
 		for (int i = 0; i < 45; i++)
 		{
+			error(r);
 			cleardevice();
 			pomicanje(str);
 			setbkcolor(BLACK);
 			cleardevice();
 			setfillstyle(SOLID_FILL, YELLOW);
-			pieslice((x / 2), (y / 2), sangle, eangle, r);
+			pieslice((x), (y), sangle, eangle, r);
 			sangle++;
 			eangle--;
 			delay(1);
@@ -68,7 +82,7 @@ int main()
 	int eangle = -45;
 	char str = 'd';
 
-	initwindow(x, x, "Pacman");
+	initwindow(1080, 1080, "Pacman");
 
 	while (1) {
 		char s = animacija(sangle, eangle, str);
